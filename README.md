@@ -11,7 +11,3 @@ Aplikasi web interaktif untuk manajemen inventaris, spesifikasi teknis, ketersed
 - **Deteksi Keterlambatan Otomatis:** Sistem menandai peminjaman dengan badge merah (**Terlambat**) apabila melewati tanggal pengembalian.
 - **Dark Mode & Reset Data Demo:** Dilengkapi tombol pengubah tema gelap/terang dan tombol reset untuk kebutuhan simulasi.
 
-## 🚀 Cara Menghubungkan ke GitHub Pages
-1. Upload keempat file (`index.html`, `style.css`, `script.js`, `README.md`) ke repositori GitHub Anda.
-2. Masuk ke **Settings > Pages**.
-3. Pilih branch `main` dan folder `/ (root)`, lalu klik **Save**.
