@@ -1,0 +1,178 @@
+[
+  {
+    "id": "LAB-01",
+    "name": "Spektrofotometer UV-Vis",
+    "category": "Instrumen Analitik",
+    "icon": "activity",
+    "totalStock": 3,
+    "availableStock": 2,
+    "shortDesc": "Analisis absorbansi dan konsentrasi larutan pada panjang gelombang 190–1100 nm.",
+    "specs": [
+      "Rentang Panjang Gelombang: 190 – 1100 nm",
+      "Bandwidth Spektral: 1.8 nm",
+      "Sumber Cahaya: Lampu Deuterium & Tungsten Halogen",
+      "Kelengkapan: 4 Kuvet Kuarsa & Kabel Daya"
+    ]
+  },
+  {
+    "id": "LAB-02",
+    "name": "Mikroskop Binokuler Olympus CX23",
+    "category": "Alat Ukur & Optik",
+    "icon": "microscope",
+    "totalStock": 8,
+    "availableStock": 6,
+    "shortDesc": "Pengamatan preparat mikroorganisme dan sel dengan pencahayaan LED presisi.",
+    "specs": [
+      "Lensa Objektif: 4x, 10x, 40x, 100x (Oil Immersion)",
+      "Lensa Okuler: 10x Widefield (FN 20)",
+      "Pencahayaan: LED 0.5W dengan pengatur intensitas",
+      "Meja Preparat: Mechanical Stage vernier"
+    ]
+  },
+  {
+    "id": "LAB-03",
+    "name": "Neraca Analitik Digital (0.1 mg)",
+    "category": "Alat Ukur & Optik",
+    "icon": "scale",
+    "totalStock": 5,
+    "availableStock": 5,
+    "shortDesc": "Penimbangan bahan kimia pro-analisis presisi tinggi 4 desimal.",
+    "specs": [
+      "Kapasitas Maksimal: 220 gram",
+      "Ketelitian (Readability): 0.0001 g (0.1 mg)",
+      "Kalibrasi: Internal Calibration otomatis",
+      "Pelindung: Draft Shield kaca 3 pintu geser"
+    ]
+  },
+  {
+    "id": "LAB-04",
+    "name": "Magnetic Stirrer Hotplate",
+    "category": "Preparasi & Pemanas",
+    "icon": "flame",
+    "totalStock": 6,
+    "availableStock": 4,
+    "shortDesc": "Pengadukan dan pemanasan larutan homogen secara simultan hingga 340°C.",
+    "specs": [
+      "Suhu Maksimal Plat: 340°C",
+      "Kecepatan Putar: 100 – 1500 rpm",
+      "Material Plat: Ceramic Coated Stainless Steel",
+      "Aksesori: 2 Magnetic Stir Bar PTFE & Tiang Sensor"
+    ]
+  },
+  {
+    "id": "LAB-05",
+    "name": "pH Meter Benchtop Digital",
+    "category": "Instrumen Analitik",
+    "icon": "droplets",
+    "totalStock": 4,
+    "availableStock": 0,
+    "shortDesc": "Pengukuran derajat keasaman (pH), mV, dan suhu dengan kompensasi otomatis.",
+    "specs": [
+      "Rentang pH: -2.00 hingga 16.00 pH",
+      "Akurasi: ±0.01 pH",
+      "Kalibrasi: 3 titik (Buffer pH 4.01, 7.00, 10.01)",
+      "Elektroda: Elektroda kaca kombinasi + probe ATC"
+    ]
+  },
+  {
+    "id": "LAB-06",
+    "name": "Digital Oscilloscope 100MHz",
+    "category": "Elektronika & Komputasi",
+    "icon": "cpu",
+    "totalStock": 4,
+    "availableStock": 3,
+    "shortDesc": "Analisis sinyal gelombang elektronik 2-channel dengan layar LCD berwarna.",
+    "specs": [
+      "Bandwidth: 100 MHz, 2 Channel",
+      "Real-Time Sample Rate: 1 GSa/s",
+      "Layar: 7-inch TFT LCD (800x480)",
+      "Kelengkapan: 2 Probe Oscilloscope & Kabel USB"
+    ]
+  },
+  {
+    "id": "LAB-07",
+    "name": "Autoclave Sterilizer 24 Liter",
+    "category": "Mikrobiologi & Sterilisasi",
+    "icon": "shield-check",
+    "totalStock": 2,
+    "availableStock": 2,
+    "shortDesc": "Sterilisasi alat gelas dan media mikrobiologi menggunakan uap bertekanan tinggi.",
+    "specs": [
+      "Kapasitas Chamber: 24 Liter (Stainless Steel 304)",
+      "Suhu Kerja: 121°C – 134°C",
+      "Tekanan Maksimal: 0.22 MPa",
+      "Keamanan: Katup pengaman tekanan otomatis"
+    ]
+  },
+  {
+    "id": "LAB-08",
+    "name": "Centrifuge Digital 4000 RPM",
+    "category": "Preparasi & Pemanas",
+    "icon": "refresh-cw",
+    "totalStock": 4,
+    "availableStock": 3,
+    "shortDesc": "Pemisahan endapan dan supernatan sampel cair menggunakan gaya sentrifugal.",
+    "specs": [
+      "Kecepatan Maksimal: 4000 rpm (RCF 2200 x g)",
+      "Kapasitas Rotor: 8 tabung x 15 mL",
+      "Timer Digital: 1 – 99 menit",
+      "Fitur Keamanan: Auto-stop saat tutup terbuka"
+    ]
+  },
+  {
+    "id": "LAB-09",
+    "name": "Mikropipet Set (10–1000 µL)",
+    "category": "Alat Ukur & Optik",
+    "icon": "pipette",
+    "totalStock": 10,
+    "availableStock": 7,
+    "shortDesc": "Pemindahan volume cairan skala mikroliter dengan akurasi tinggi.",
+    "specs": [
+      "Isi Set: 3 unit (10-100 µL, 20-200 µL, 100-1000 µL)",
+      "Autoclavable: Bagian tip-cone dapat disterilisasi",
+      "Kelengkapan: Stand holder & 1 box yellow/blue tips"
+    ]
+  },
+  {
+    "id": "LAB-10",
+    "name": "Conductivity & TDS Meter",
+    "category": "Instrumen Analitik",
+    "icon": "waves",
+    "totalStock": 5,
+    "availableStock": 4,
+    "shortDesc": "Mengukur daya hantar listrik (DHL) dan total padatan terlarut pada sampel air.",
+    "specs": [
+      "Rentang Konduktivitas: 0.00 µS/cm – 200 mS/cm",
+      "Rentang TDS: 0.00 mg/L – 100 g/L",
+      "Kompensasi Suhu: Otomatis (0 – 50°C)"
+    ]
+  },
+  {
+    "id": "LAB-11",
+    "name": "Inkubator Mikrobiologi 50L",
+    "category": "Mikrobiologi & Sterilisasi",
+    "icon": "thermometer",
+    "totalStock": 2,
+    "availableStock": 1,
+    "shortDesc": "Inkubasi biakan bakteri dan jamur pada suhu terkontrol stabil.",
+    "specs": [
+      "Rentang Suhu: Suhu Ruang +5°C hingga 65°C",
+      "Fluktuasi Suhu: ±0.5°C",
+      "Pintu Dalam: Kaca transparan untuk observasi"
+    ]
+  },
+  {
+    "id": "LAB-12",
+    "name": "DC Regulated Power Supply",
+    "category": "Elektronika & Komputasi",
+    "icon": "zap",
+    "totalStock": 6,
+    "availableStock": 6,
+    "shortDesc": "Catu daya arus searah variabel 0–30V / 0–5A untuk pengujian rangkaian elektronika.",
+    "specs": [
+      "Output Tegangan: 0 – 30V DC (Adjustable)",
+      "Output Arus: 0 – 5A",
+      "Proteksi: Short-circuit & Overload protection"
+    ]
+  }
+]

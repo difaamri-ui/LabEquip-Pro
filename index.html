@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabEquip Pro — Sistem Peminjaman Alat Laboratorium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <i data-lucide="flask-conical" class="logo-icon"></i>
+                <span>Lab<strong>Equip</strong> <small class="version-tag">PRO</small></span>
+            </div>
+            <div class="nav-links">
+                <a href="#katalog">Katalog Alat</a>
+                <a href="#form-peminjaman">Peminjaman (<span id="navCartCount">0</span>)</a>
+                <a href="#riwayat">Riwayat & Status</a>
+            </div>
+            <div class="nav-actions">
+                <button id="toggleGuideBtn" class="icon-btn" title="Info & Panduan Peminjaman">
+                    <i data-lucide="help-circle"></i>
+                </button>
+                <button id="ajaxReloadBtn" class="icon-btn" title="Muat Ulang Data JSON (AJAX)">
+                    <i data-lucide="cloud-download"></i>
+                </button>
+                <button id="themeToggle" class="icon-btn" title="Ganti Tema Gelap/Terang">
+                    <i data-lucide="moon"></i>
+                </button>
+                <button id="resetDemoBtn" class="icon-btn" title="Reset Data Demo">
+                    <i data-lucide="rotate-ccw"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-content">
+            <span class="badge-hero">Sistem Inventaris & Peminjaman Terpadu</span>
+            <h1>Peminjaman Alat Laboratorium Lebih Cepat & Transparan</h1>
+            <p>Cek ketersediaan unit secara real-time, tinjau spesifikasi teknis instrumen, tambahkan ke daftar pinjam, dan cetak bukti peminjaman otomatis.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3 id="stat-total-jenis">0</h3>
+                    <p>Jenis Instrumen</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="stat-unit-tersedia">0</h3>
+                    <p>Unit Tersedia</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="stat-dipinjam">0</h3>
+                    <p>Sedang Dipinjam</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Panel Informasi & Panduan (Efek jQuery slideToggle) -->
+        <section id="infoPanel" class="section card-panel" style="display: none; margin-bottom: 28px;">
+            <div class="panel-header" style="margin-bottom: 10px; padding-bottom: 10px;">
+                <i data-lucide="info"></i>
+                <div>
+                    <h2>Informasi & Tata Tertib Peminjaman</h2>
+                    <p>Panduan singkat penggunaan fasilitas instrumen laboratorium.</p>
+                </div>
+            </div>
+            <ul class="specs-list" style="margin: 0;">
+                <li>• Pilih instrumen dari katalog dengan menekan tombol <strong>+ Pinjam</strong> (dapat meminjam beberapa jenis alat sekaligus).</li>
+                <li>• Isi biodata lengkap peminjam (Nama, NIM/NIP, No. WhatsApp, Jadwal Pinjam & Kembali, serta Keperluan Praktikum).</li>
+                <li>• Tunjukkan <strong>Bukti Peminjaman</strong> kepada laboran saat pengambilan alat dan kembalikan tepat waktu.</li>
+                <li>• Keterlambatan pengembalian dikenakan denda sebesar <strong>Rp20.000 per hari</strong>.</li>
+            </ul>
+        </section>
+
+        <!-- Section Katalog Alat -->
+        <section id="katalog" class="section">
+            <div class="section-header">
+                <div>
+                    <h2>Daftar & Ketersediaan Alat</h2>
+                    <p>Klik "Tambah" untuk memasukkan alat ke daftar peminjaman. <small id="ajaxStatusBadge" style="color: var(--primary); font-weight: 600;"></small></p>
+                </div>
+                <div class="filter-controls">
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="searchInput" placeholder="Cari nama, kode, atau fungsi...">
+                    </div>
+                    <select id="categoryFilter">
+                        <option value="all">Semua Kategori</option>
+                        <option value="Instrumen Analitik">Instrumen Analitik</option>
+                        <option value="Alat Ukur & Optik">Alat Ukur & Optik</option>
+                        <option value="Preparasi & Pemanas">Preparasi & Pemanas</option>
+                        <option value="Mikrobiologi & Sterilisasi">Mikrobiologi & Sterilisasi</option>
+                        <option value="Elektronika & Komputasi">Elektronika & Komputasi</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="all">Semua Status</option>
+                        <option value="available">Tersedia Saja</option>
+                        <option value="empty">Stok Habis</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Alat -->
+            <div id="equipmentGrid" class="equipment-grid"></div>
+        </section>
+
+        <!-- Section Formulir & Riwayat -->
+        <div class="two-column-layout">
+            <!-- Formulir Peminjaman Multi-Alat -->
+            <section id="form-peminjaman" class="section card-panel">
+                <div class="panel-header">
+                    <i data-lucide="clipboard-list"></i>
+                    <div>
+                        <h2>Formulir Peminjaman</h2>
+                        <p>Bisa meminjam lebih dari satu jenis alat sekaligus.</p>
+                    </div>
+                </div>
+
+                <!-- Keranjang Alat Terpilih -->
+                <div class="cart-box">
+                    <div class="cart-header">
+                        <span><strong>Daftar Alat Dipilih</strong></span>
+                        <small id="cartSummary">0 Alat dipilih</small>
+                    </div>
+                    <div id="cartItemsList" class="cart-items">
+                        <p class="empty-cart-msg">Belum ada alat dipilih. Klik tombol <strong>+ Pinjam</strong> pada katalog di atas.</p>
+                    </div>
+                </div>
+
+                <form id="loanForm" novalidate>
+                    <div class="form-group">
+                        <label for="borrowerName">Nama Lengkap Peminjam</label>
+                        <input type="text" id="borrowerName" placeholder="Contoh: Difa Julia" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="borrowerId">NIM / NIP / ID Instansi</label>
+                            <input type="text" id="borrowerId" placeholder="Contoh: 231011700xxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="borrowerPhone">No. WhatsApp</label>
+                            <input type="tel" id="borrowerPhone" placeholder="0812xxxxxxxx" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="borrowDate">Tanggal Pinjam</label>
+                            <input type="date" id="borrowDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="returnDate">Estimasi Kembali</label>
+                            <input type="date" id="returnDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanPurpose">Keperluan / Judul Praktikum</label>
+                        <textarea id="loanPurpose" rows="2" placeholder="Contoh: Praktikum Kimia Analisis Instrumen - Modul UV-Vis" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i data-lucide="check-circle"></i> Konfirmasi & Ajukan Peminjaman
+                    </button>
+                </form>
+            </section>
+
+            <!-- Riwayat Peminjaman -->
+            <section id="riwayat" class="section card-panel">
+                <div class="panel-header">
+                    <i data-lucide="history"></i>
+                    <div>
+                        <h2>Riwayat & Status Peminjaman</h2>
+                        <p>Cetak struk bukti, konfirmasi pengembalian (denda Rp20.000/hari jika telat), atau hapus riwayat.</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="loan-table">
+                        <thead>
+                            <tr>
+                                <th>Kode & Peminjam</th>
+                                <th>Daftar Alat</th>
+                                <th>Jadwal</th>
+                                <th>Status & Denda</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loanHistoryBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal Detail Spesifikasi -->
+    <div id="specModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" id="closeModal"><i data-lucide="x"></i></button>
+            <div class="modal-badge" id="modalCategory">Kategori</div>
+            <h3 id="modalTitle">Nama Alat</h3>
+            <p class="modal-code" id="modalCode">Kode: LAB-000</p>
+            
+            <div class="modal-stock-info">
+                <span>Ketersediaan Saat Ini:</span>
+                <strong id="modalStock">0 / 0 Unit</strong>
+            </div>
+
+            <h4>Spesifikasi Teknis & Kelengkapan:</h4>
+            <ul id="modalSpecsList" class="specs-list"></ul>
+
+            <div class="modal-actions">
+                <button id="modalBorrowBtn" class="btn btn-primary btn-block">+ Tambahkan ke Daftar Pinjam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bukti Peminjaman (Print/Struk) -->
+    <div id="receiptModal" class="modal-overlay">
+        <div class="modal-card receipt-card" id="printableReceipt">
+            <button class="modal-close no-print" id="closeReceiptModal"><i data-lucide="x"></i></button>
+            <div class="receipt-header">
+                <h3>BUKTI PEMINJAMAN ALAT LAB</h3>
+                <p>LabEquip Integrated Inventory System</p>
+            </div>
+            <div id="receiptBody" class="receipt-body"></div>
+            <div class="modal-actions no-print" style="margin-top: 20px; display:flex; gap:10px;">
+                <button onclick="window.print()" class="btn btn-primary" style="flex:1;">
+                    <i data-lucide="printer"></i> Cetak / Simpan PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 LabEquip Pro — Sistem Peminjaman Alat Laboratorium.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
